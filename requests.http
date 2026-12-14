@@ -1,0 +1,116 @@
+### Register a new user
+POST http://localhost:5001/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test One",
+  "email": "test1@example.com",
+  "phone": "9999999999",
+  "city": "Pune",
+  "password": "test123"
+}
+
+### Login
+# @name login
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test1@example.com",
+  "password": "test123"
+}
+
+### Get all users without token (should fail)
+GET http://localhost:5001/api/users
+
+### Get all users with token (should work)
+GET http://localhost:5001/api/users
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+
+
+
+
+
+
+
+### Get one user
+GET http://localhost:5001/api/users/{{login.response.body.$.user.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Update my account
+PUT http://localhost:5001/api/users/{{login.response.body.$.user.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Test One Updated",
+  "city": "Mumbai"
+}
+
+### Register a second user
+POST http://localhost:5001/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Two",
+  "email": "test2@example.com",
+  "phone": "8888888888",
+  "city": "Nashik",
+  "password": "test123"
+}
+
+### Login as second user
+# @name login2
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "test123"
+}
+
+### Try deleting test1 as test2 (should fail)
+DELETE http://localhost:5001/api/users/{{login.response.body.$.user.id}}
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### Delete my own account (test2)
+DELETE http://localhost:5001/api/users/{{login2.response.body.$.user.id}}
+Authorization: Bearer {{login2.response.body.$.token}}
+
+
+
+
+
+
+
+
+
+
+### Register with bad data (should fail with a list of errors)
+POST http://localhost:5001/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "phone": "123",
+  "city": "",
+  "password": "abc"
+}
+
+### Login with missing email (should fail)
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "password": "test123"
+}
+
+### Get user with an invalid id (should fail)
+GET http://localhost:5001/api/users/abc
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Route that does not exist (should be 404)
+GET http://localhost:5001/api/nothing
