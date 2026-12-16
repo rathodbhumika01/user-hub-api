@@ -76,9 +76,3 @@ flowchart LR
 - The `cors` package is installed but not turned on yet, so a browser app on another address cannot call this API until I enable it
 - Deleting an account is permanent
 
-## What I would do next
-
-- Add automated tests (Jest and Supertest)
-- Connect the React app to this API instead of `localStorage`
-- Add rate limiting and refresh tokens
-- Let users change their password
